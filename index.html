@@ -161,17 +161,18 @@
     .status-vip { background: linear-gradient(135deg, #b5838d, #ffb703); color: #2b1d0e; border: 8px solid #fff; }
     .status-ng { background: linear-gradient(135deg, #9b2226, #d62828); color: #fff; border: 8px solid #000; }
 
-    .result-icon { font-size: 85px; margin-bottom: 10px; }
-    .result-title { font-size: 32px; font-weight: 900; margin-bottom: 10px; }
-    .result-msg { font-size: 22px; font-weight: bold; margin-bottom: 20px; line-height: 1.4; }
+    .result-icon { font-size: 80px; margin-bottom: 8px; }
+    .result-title { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
+    .result-msg { font-size: 20px; font-weight: bold; margin-bottom: 16px; line-height: 1.4; }
     .mission-card {
       background: rgba(255,255,255,0.15);
       border: 2px dashed #ffd166;
       border-radius: 12px;
-      padding: 15px 20px;
-      margin-bottom: 25px;
-      max-width: 320px;
-      font-size: 16px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      max-width: 330px;
+      font-size: 15px;
+      line-height: 1.6;
     }
     .close-btn {
       padding: 12px 32px;
@@ -186,7 +187,7 @@
 
     /* QR発行フォーム */
     .form-group {
-      max-width: 340px;
+      max-width: 350px;
       margin: 0 auto 12px;
       text-align: left;
     }
@@ -204,12 +205,27 @@
       width: 100%;
       box-sizing: border-box;
     }
+    .preset-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .preset-btn {
+      background: rgba(255,255,255,0.12);
+      color: #ffd166;
+      border: 1px solid rgba(255,209,102,0.5);
+      border-radius: 12px;
+      padding: 5px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
     .url-box {
       background: rgba(0,0,0,0.5);
       border: 1px solid #ffd166;
       border-radius: 10px;
       padding: 12px;
-      max-width: 340px;
+      max-width: 350px;
       margin: 15px auto;
       word-break: break-all;
       font-size: 12px;
@@ -268,7 +284,16 @@
         </div>
         <div class="form-group">
           <label>② スキャン時の判定データ（空欄なら①と同じ）</label>
-          <input type="text" id="qr-payload" placeholder="ネタ仕込み例: ERROR:手ぶら検知 / VIP:こぱ">
+          <input type="text" id="qr-payload" placeholder="空欄で通常入場 / 下のボタンでネタ仕込み">
+          <div class="preset-wrap">
+            <button class="preset-btn" onclick="setPayload('')">通常入場</button>
+            <button class="preset-btn" onclick="setPayload('VIP:' + document.getElementById('disp-name').value)">👑 VIP枠</button>
+            <button class="preset-btn" onclick="setPayload('ERROR:残高不足です。手土産のケーキまたはお酒をチャージしてください')">🚨 手ぶら検知</button>
+            <button class="preset-btn" onclick="setPayload('ERROR:ソリの積載重量オーバーです。上着を脱いで軽量化してください')">🚨 トナカイ過労</button>
+            <button class="preset-btn" onclick="setPayload('ERROR:過去の飲みすぎ履歴を検知。チェイサー（水）の携帯を義務付けます')">🚨 飲みすぎ注意</button>
+            <button class="preset-btn" onclick="setPayload('ERROR:クリスマス成分が不足しています。サンタ帽を装着して再スキャンしてください')">🚨 ドレスコード違反</button>
+            <button class="preset-btn" onclick="setPayload('ERROR:定刻超過エラー。入場料として乾杯の音頭または一発ギャグが必要です')">🚨 遅刻ペナルティ</button>
+          </div>
         </div>
         <button class="btn-primary" onclick="createInviteLink()">招待URLを作成する</button>
 
@@ -295,6 +320,69 @@
     let isScanning = false;
     let audioCtx;
     let checkedInGuests = [];
+    let songIndex = 0;
+
+    // 音階周波数テーブル
+    const N = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+    };
+
+    // 7種類のクリスマスソング（スキャンごとに順番に鳴る）
+    const XMAS_SONGS = [
+      {
+        title: "ジングルベル",
+        notes: [
+          { f: N.E5, d: 0.16 }, { f: N.E5, d: 0.16 }, { f: N.E5, d: 0.32 },
+          { f: N.E5, d: 0.16 }, { f: N.E5, d: 0.16 }, { f: N.E5, d: 0.32 },
+          { f: N.E5, d: 0.16 }, { f: N.G5, d: 0.16 }, { f: N.C5, d: 0.24 }, { f: N.D5, d: 0.12 }, { f: N.E5, d: 0.45 }
+        ]
+      },
+      {
+        title: "きよしこの夜",
+        notes: [
+          { f: N.G4, d: 0.36 }, { f: N.A4, d: 0.14 }, { f: N.G4, d: 0.24 }, { f: N.E4, d: 0.55 },
+          { f: N.G4, d: 0.36 }, { f: N.A4, d: 0.14 }, { f: N.G4, d: 0.24 }, { f: N.E4, d: 0.55 }
+        ]
+      },
+      {
+        title: "おめでとうクリスマス",
+        notes: [
+          { f: N.D4, d: 0.20 }, { f: N.G4, d: 0.20 }, { f: N.G4, d: 0.12 }, { f: N.A4, d: 0.12 }, { f: N.G4, d: 0.12 }, { f: N.F4, d: 0.12 },
+          { f: N.E4, d: 0.22 }, { f: N.E4, d: 0.22 }, { f: N.E4, d: 0.22 },
+          { f: N.A4, d: 0.20 }, { f: N.A4, d: 0.12 }, { f: N.B4, d: 0.12 }, { f: N.A4, d: 0.12 }, { f: N.G4, d: 0.12 }, { f: N.F4, d: 0.22 }, { f: N.D4, d: 0.35 }
+        ]
+      },
+      {
+        title: "赤鼻のトナカイ",
+        notes: [
+          { f: N.G4, d: 0.15 }, { f: N.A4, d: 0.22 }, { f: N.G4, d: 0.15 }, { f: N.E4, d: 0.22 },
+          { f: N.C5, d: 0.22 }, { f: N.A4, d: 0.22 }, { f: N.G4, d: 0.48 }
+        ]
+      },
+      {
+        title: "あわてんぼうのサンタクロース",
+        notes: [
+          { f: N.G4, d: 0.14 }, { f: N.G4, d: 0.14 }, { f: N.E4, d: 0.14 }, { f: N.C4, d: 0.14 },
+          { f: N.A4, d: 0.14 }, { f: N.A4, d: 0.14 }, { f: N.G4, d: 0.28 },
+          { f: N.E4, d: 0.14 }, { f: N.G4, d: 0.14 }, { f: N.E4, d: 0.14 }, { f: N.D4, d: 0.14 }, { f: N.C4, d: 0.40 }
+        ]
+      },
+      {
+        title: "もろびとこぞりて",
+        notes: [
+          { f: N.C5, d: 0.24 }, { f: N.B4, d: 0.18 }, { f: N.A4, d: 0.12 }, { f: N.G4, d: 0.32 },
+          { f: N.F4, d: 0.16 }, { f: N.E4, d: 0.24 }, { f: N.D4, d: 0.24 }, { f: N.C4, d: 0.45 }
+        ]
+      },
+      {
+        title: "サンタが街にやってくる",
+        notes: [
+          { f: N.G4, d: 0.14 }, { f: N.E4, d: 0.14 }, { f: N.F4, d: 0.14 }, { f: N.G4, d: 0.26 }, { f: N.G4, d: 0.26 },
+          { f: N.A4, d: 0.14 }, { f: N.B4, d: 0.14 }, { f: N.C5, d: 0.26 }, { f: N.C5, d: 0.35 }
+        ]
+      }
+    ];
 
     // 雪アニメーション
     function createSnow() {
@@ -312,7 +400,7 @@
     }
     createSnow();
 
-    // URLパラメータ解析（友達チケットモードか受付モードかを自動判定）
+    // URLパラメータ解析
     window.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
       const ticketName = params.get('ticket');
@@ -320,7 +408,6 @@
       const isAdmin = params.get('admin') === '1';
 
       if (ticketName) {
-        // 友達用チケット表示モード
         document.getElementById('ticket-mode').style.display = 'block';
         document.getElementById('display-guest-name').textContent = `${ticketName} 様`;
         new QRCode(document.getElementById('ticket-qrcode'), {
@@ -329,7 +416,6 @@
           height: 210
         });
       } else {
-        // 主催者受付モード
         document.getElementById('host-mode').style.display = 'block';
         if (isAdmin) {
           document.getElementById('admin-tabs').style.display = 'flex';
@@ -337,11 +423,14 @@
       }
     });
 
-    // 招待URL生成機能
+    function setPayload(val) {
+      document.getElementById('qr-payload').value = val;
+    }
+
     function createInviteLink() {
       const dispName = document.getElementById('disp-name').value.trim();
       if (!dispName) {
-        alert("表示する名前を入力してください");
+        alert("①の表示する名前を入力してください");
         return;
       }
       const payload = document.getElementById('qr-payload').value.trim();
@@ -363,61 +452,52 @@
       });
     }
 
-    // 効果音
-    function playSound(type) {
+    // クリスマスソング再生（スキャンごとに違う曲を演奏）
+    function playNextXmasSong() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const song = XMAS_SONGS[songIndex % XMAS_SONGS.length];
+      songIndex++;
+
+      let t = audioCtx.currentTime;
+      song.notes.forEach(n => {
+        // オルゴール・ベル風の2重音でクリスマス感を演出
+        ['triangle', 'sine'].forEach((wave, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(idx === 0 ? n.f : n.f * 2, t);
+          gain.gain.setValueAtTime(idx === 0 ? 0.28 : 0.08, t);
+          gain.gain.exponentialRampToValueAtTime(0.005, t + n.d * 1.15);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + n.d * 1.15);
+        });
+        t += n.d + 0.03;
+      });
+
+      return song.title;
+    }
+
+    function playErrorSound() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       const now = audioCtx.currentTime;
 
-      if (type === 'ok') {
-        const notes = [
-          { f: 659.25, t: 0.0, d: 0.14 },
-          { f: 659.25, t: 0.16, d: 0.14 },
-          { f: 659.25, t: 0.32, d: 0.28 },
-          { f: 659.25, t: 0.64, d: 0.14 },
-          { f: 659.25, t: 0.80, d: 0.14 },
-          { f: 659.25, t: 0.96, d: 0.35 }
-        ];
-        notes.forEach(n => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(n.f, now + n.t);
-          gain.gain.setValueAtTime(0.3, now + n.t);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + n.t + n.d);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + n.t);
-          osc.stop(now + n.t + n.d);
-        });
-      } else if (type === 'vip') {
-        const notes = [523.25, 659.25, 783.99, 1046.50];
-        notes.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, now + idx * 0.12);
-          gain.gain.setValueAtTime(0.35, now + idx * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.4);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + idx * 0.12);
-          osc.stop(now + idx * 0.12 + 0.4);
-        });
-      } else {
-        [0, 0.22].forEach(offset => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(140, now + offset);
-          gain.gain.setValueAtTime(0.3, now + offset);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.18);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.18);
-        });
-      }
+      [0, 0.24].forEach(offset => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, now + offset);
+        gain.gain.setValueAtTime(0.32, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.20);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.20);
+      });
     }
 
     function startScanner() {
@@ -448,31 +528,31 @@
       const extra = document.getElementById('res-extra');
 
       if (decodedText.startsWith("ERROR:")) {
-        playSound('ng');
+        playErrorSound();
         overlay.className = 'status-ng';
         icon.textContent = '🚨';
         title.textContent = 'ENTRY DENIED';
         msg.textContent = decodedText.replace("ERROR:", "");
-        extra.textContent = "⚠️ 受付係の指示に従って解除してください";
+        extra.innerHTML = "⚠️ 受付係の指示に従って解除してください";
       } else if (decodedText.startsWith("VIP:")) {
         const name = decodedText.replace("VIP:", "");
-        playSound('vip');
-        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+        const songTitle = playNextXmasSong();
+        confetti({ particleCount: 130, spread: 85, origin: { y: 0.6 } });
         overlay.className = 'status-vip';
         icon.textContent = '👑🎅';
         title.textContent = 'SPECIAL VIP GUEST!';
         msg.textContent = `${name} 様、ようこそ！`;
         const ticketNo = addGuestLog(name + " (VIP)");
-        extra.textContent = `🎟️ 抽選番号: No.${ticketNo} ／ ファーストドリンク優先権獲得！`;
+        extra.innerHTML = `🎟️ 抽選番号: <b>No.${ticketNo}</b><br>🎵 テーマ曲: 『${songTitle}』`;
       } else {
-        playSound('ok');
-        confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+        const songTitle = playNextXmasSong();
+        confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
         overlay.className = 'status-ok';
         icon.textContent = '🎄✨';
         title.textContent = 'MERRY CHRISTMAS!';
         msg.textContent = `${decodedText} 様、入場OK！`;
         const ticketNo = addGuestLog(decodedText);
-        extra.textContent = `🎟️ あなたの入場番号は【 No.${ticketNo} 】です`;
+        extra.innerHTML = `🎟️ 入場番号: <b>No.${ticketNo}</b><br>🎵 テーマ曲: 『${songTitle}』`;
       }
 
       overlay.style.display = 'flex';
