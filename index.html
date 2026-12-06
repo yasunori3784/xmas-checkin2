@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎄 XMAS PARTY CHECK-IN 2026</title>
+  <title>🎄 XMAS PARTY 2026</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -21,7 +20,6 @@
       position: relative;
     }
 
-    /* 背景の雪アニメーション */
     .snow-container {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -32,7 +30,6 @@
       position: absolute;
       top: -10px;
       color: rgba(255, 255, 255, 0.7);
-      font-size: 1em;
       user-select: none;
       animation: fall linear infinite;
     }
@@ -86,13 +83,52 @@
       background: linear-gradient(135deg, #d62828, #9b2226);
       color: #fff;
       border: 2px solid #ffd166;
-      padding: 14px 30px;
-      font-size: 18px;
+      padding: 14px 28px;
+      font-size: 16px;
       border-radius: 30px;
-      margin: 15px 0;
+      margin: 12px 0;
       cursor: pointer;
       font-weight: bold;
       box-shadow: 0 4px 15px rgba(214, 40, 40, 0.4);
+    }
+
+    /* 友達専用デジタルチケット画面 */
+    .ticket-card {
+      background: linear-gradient(145deg, #9b2226, #590d22);
+      border: 3px solid #ffd166;
+      border-radius: 20px;
+      max-width: 340px;
+      margin: 20px auto;
+      padding: 25px 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      position: relative;
+    }
+    .ticket-header {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #ffd166;
+      border-bottom: 1px dashed rgba(255,209,102,0.5);
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+    .ticket-name {
+      font-size: 26px;
+      font-weight: 900;
+      margin: 10px 0 20px;
+      color: #fff;
+    }
+    .ticket-qr-box {
+      background: #fff;
+      padding: 16px;
+      display: inline-block;
+      border-radius: 12px;
+      border: 4px solid #ffd166;
+    }
+    .ticket-footer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #f8edeb;
+      line-height: 1.5;
     }
 
     /* チェックイン済みリスト */
@@ -105,21 +141,9 @@
       padding: 15px;
       text-align: left;
     }
-    .log-box h4 {
-      margin: 0 0 10px;
-      color: #ffd166;
-      font-size: 14px;
-    }
-    #guest-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      font-size: 14px;
-    }
-    #guest-list li {
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
+    .log-box h4 { margin: 0 0 10px; color: #ffd166; font-size: 14px; }
+    #guest-list { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+    #guest-list li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
 
     /* 結果オーバーレイ */
     #result-overlay {
@@ -138,10 +162,8 @@
     .status-ng { background: linear-gradient(135deg, #9b2226, #d62828); color: #fff; border: 8px solid #000; }
 
     .result-icon { font-size: 85px; margin-bottom: 10px; }
-    .result-title { font-size: 32px; font-weight: 900; margin-bottom: 10px; letter-spacing: 1px; }
+    .result-title { font-size: 32px; font-weight: 900; margin-bottom: 10px; }
     .result-msg { font-size: 22px; font-weight: bold; margin-bottom: 20px; line-height: 1.4; }
-    
-    /* 将来ゲームや指令を追加する用の表示枠 */
     .mission-card {
       background: rgba(255,255,255,0.15);
       border: 2px dashed #ffd166;
@@ -151,7 +173,6 @@
       max-width: 320px;
       font-size: 16px;
     }
-
     .close-btn {
       padding: 12px 32px;
       font-size: 18px;
@@ -163,39 +184,36 @@
       font-weight: bold;
     }
 
-    /* QR生成用 */
+    /* QR発行フォーム */
+    .form-group {
+      max-width: 340px;
+      margin: 0 auto 12px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: #ffd166;
+      margin-bottom: 4px;
+    }
     input {
       padding: 12px;
-      font-size: 16px;
+      font-size: 15px;
       border-radius: 8px;
       border: 2px solid #ffd166;
-      width: 80%;
-      max-width: 300px;
-      margin-bottom: 10px;
+      width: 100%;
+      box-sizing: border-box;
     }
-    .preset-btns {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .preset-btn {
-      background: rgba(255,255,255,0.15);
-      color: #ffd166;
+    .url-box {
+      background: rgba(0,0,0,0.5);
       border: 1px solid #ffd166;
-      border-radius: 12px;
-      padding: 4px 10px;
+      border-radius: 10px;
+      padding: 12px;
+      max-width: 340px;
+      margin: 15px auto;
+      word-break: break-all;
       font-size: 12px;
-      cursor: pointer;
-    }
-    #qrcode {
-      background: #fff;
-      padding: 20px;
-      display: inline-block;
-      border-radius: 12px;
-      margin-top: 15px;
-      border: 4px solid #d62828;
+      color: #fff;
     }
   </style>
 </head>
@@ -206,39 +224,59 @@
   <div class="content">
     <h2>🎄 XMAS PARTY 2026 🎄</h2>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('scan')">📷 受付スキャン</button>
-      <button class="tab-btn" onclick="switchTab('gen')">🎫 QR発行</button>
-    </div>
-
-    <!-- 受付スキャン画面 -->
-    <div id="panel-scan" class="panel active">
-      <p style="font-size:14px; color:#ddd;">招待状のQRコードをかざしてください</p>
-      <button id="start-btn" class="btn-primary" onclick="startScanner()">🎅 受付カメラを起動</button>
-      <div id="reader"></div>
-
-      <div class="log-box">
-        <h4>📋 チェックイン済みゲスト (<span id="guest-count">0</span>名)</h4>
-        <ul id="guest-list">
-          <li style="color:#888;">まだ到着したゲストはいません</li>
-        </ul>
+    <!-- ① 友達用デジタルチケット表示モード -->
+    <div id="ticket-mode" style="display:none;">
+      <div class="ticket-card">
+        <div class="ticket-header">OFFICIAL INVITATION PASS</div>
+        <div style="font-size:13px; color:#ffd166;">GUEST NAME</div>
+        <div class="ticket-name" id="display-guest-name"></div>
+        <div class="ticket-qr-box">
+          <div id="ticket-qrcode"></div>
+        </div>
+        <div class="ticket-footer">
+          📱 到着したらこの画面を<br>受付のスマホにかざしてください！
+        </div>
       </div>
     </div>
 
-    <!-- QR発行画面 -->
-    <div id="panel-gen" class="panel">
-      <p style="font-size:14px;">ゲスト名またはネタ用コードを入力</p>
-      <div class="preset-btns">
-        <button class="preset-btn" onclick="setSample('こぱ')">通常テスト</button>
-        <button class="preset-btn" onclick="setSample('VIP:こぱ')">VIPテスト</button>
-        <button class="preset-btn" onclick="setSample('ERROR:手ぶら入店検知！ケーキを買ってきてください')">ネタエラー</button>
+    <!-- ② 受付＆管理者モード -->
+    <div id="host-mode" style="display:none;">
+      <div class="tabs" id="admin-tabs" style="display:none;">
+        <button class="tab-btn active" onclick="switchTab('scan')">📷 受付スキャン</button>
+        <button class="tab-btn" onclick="switchTab('gen')">🔗 招待URL発行</button>
       </div>
-      <input type="text" id="qr-text" placeholder="例: こぱ / ERROR:残高不足">
-      <br>
-      <button class="btn-primary" onclick="generateQR()">QRコードを作成</button>
-      <div id="qrcode-wrapper" style="display:none;">
-        <div id="qrcode"></div>
-        <p style="font-size:12px; color:#ffd166;">画像を長押し保存してLINEで送信！</p>
+
+      <!-- 受付スキャン画面 -->
+      <div id="panel-scan" class="panel active">
+        <p style="font-size:14px; color:#ddd;">招待チケットのQRコードをかざしてください</p>
+        <button id="start-btn" class="btn-primary" onclick="startScanner()">🎅 受付カメラを起動</button>
+        <div id="reader"></div>
+
+        <div class="log-box">
+          <h4>📋 チェックイン済みゲスト (<span id="guest-count">0</span>名)</h4>
+          <ul id="guest-list">
+            <li style="color:#888;">まだ到着したゲストはいません</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 招待URL発行画面（?admin=1の時のみ表示） -->
+      <div id="panel-gen" class="panel">
+        <div class="form-group">
+          <label>① チケット画面に表示する名前（友達に見える名前）</label>
+          <input type="text" id="disp-name" placeholder="例: こぱ">
+        </div>
+        <div class="form-group">
+          <label>② スキャン時の判定データ（空欄なら①と同じ）</label>
+          <input type="text" id="qr-payload" placeholder="ネタ仕込み例: ERROR:手ぶら検知 / VIP:こぱ">
+        </div>
+        <button class="btn-primary" onclick="createInviteLink()">招待URLを作成する</button>
+
+        <div id="invite-result" style="display:none;">
+          <div class="url-box" id="generated-url"></div>
+          <button class="btn-primary" style="background:#2d6a4f;" onclick="copyInviteUrl()">📋 URLをコピーしてLINEで送る</button>
+          <p style="font-size:12px; color:#ffd166;">※このURLを開くと友達のスマホにQRが表示されます</p>
+        </div>
       </div>
     </div>
   </div>
@@ -258,7 +296,7 @@
     let audioCtx;
     let checkedInGuests = [];
 
-    // 雪を降らせる演出
+    // 雪アニメーション
     function createSnow() {
       const container = document.getElementById('snow');
       for (let i = 0; i < 25; i++) {
@@ -274,14 +312,64 @@
     }
     createSnow();
 
-    // 効果音合成（ジングルベル / VIPファンファーレ / エラーブザー）
+    // URLパラメータ解析（友達チケットモードか受付モードかを自動判定）
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const ticketName = params.get('ticket');
+      const qrCodeData = params.get('code') || ticketName;
+      const isAdmin = params.get('admin') === '1';
+
+      if (ticketName) {
+        // 友達用チケット表示モード
+        document.getElementById('ticket-mode').style.display = 'block';
+        document.getElementById('display-guest-name').textContent = `${ticketName} 様`;
+        new QRCode(document.getElementById('ticket-qrcode'), {
+          text: qrCodeData,
+          width: 210,
+          height: 210
+        });
+      } else {
+        // 主催者受付モード
+        document.getElementById('host-mode').style.display = 'block';
+        if (isAdmin) {
+          document.getElementById('admin-tabs').style.display = 'flex';
+        }
+      }
+    });
+
+    // 招待URL生成機能
+    function createInviteLink() {
+      const dispName = document.getElementById('disp-name').value.trim();
+      if (!dispName) {
+        alert("表示する名前を入力してください");
+        return;
+      }
+      const payload = document.getElementById('qr-payload').value.trim();
+      const baseUrl = window.location.origin + window.location.pathname;
+      
+      let inviteUrl = `${baseUrl}?ticket=${encodeURIComponent(dispName)}`;
+      if (payload && payload !== dispName) {
+        inviteUrl += `&code=${encodeURIComponent(payload)}`;
+      }
+
+      document.getElementById('generated-url').textContent = inviteUrl;
+      document.getElementById('invite-result').style.display = 'block';
+    }
+
+    function copyInviteUrl() {
+      const url = document.getElementById('generated-url').textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        alert("招待URLをコピーしました！そのままLINEに貼り付けて送れます。");
+      });
+    }
+
+    // 効果音
     function playSound(type) {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       const now = audioCtx.currentTime;
 
       if (type === 'ok') {
-        // ジングルベル冒頭「ミ・ミ・ミー♪ ミ・ミ・ミー♪」
         const notes = [
           { f: 659.25, t: 0.0, d: 0.14 },
           { f: 659.25, t: 0.16, d: 0.14 },
@@ -303,7 +391,6 @@
           osc.stop(now + n.t + n.d);
         });
       } else if (type === 'vip') {
-        // VIPファンファーレ（ド・ミ・ソ・ド↑）
         const notes = [523.25, 659.25, 783.99, 1046.50];
         notes.forEach((f, idx) => {
           const osc = audioCtx.createOscillator();
@@ -318,7 +405,6 @@
           osc.stop(now + idx * 0.12 + 0.4);
         });
       } else {
-        // エラー警告音「ブブー！」
         [0, 0.22].forEach(offset => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -351,7 +437,6 @@
       });
     }
 
-    // ★後からゲームやネタを追加するときは主にこの関数内を編集します★
     function onScanSuccess(decodedText) {
       if (!isScanning) return;
       isScanning = false;
@@ -363,7 +448,6 @@
       const extra = document.getElementById('res-extra');
 
       if (decodedText.startsWith("ERROR:")) {
-        // --- ネタエラー分岐 ---
         playSound('ng');
         overlay.className = 'status-ng';
         icon.textContent = '🚨';
@@ -371,7 +455,6 @@
         msg.textContent = decodedText.replace("ERROR:", "");
         extra.textContent = "⚠️ 受付係の指示に従って解除してください";
       } else if (decodedText.startsWith("VIP:")) {
-        // --- VIP当たり枠分岐 ---
         const name = decodedText.replace("VIP:", "");
         playSound('vip');
         confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
@@ -382,7 +465,6 @@
         const ticketNo = addGuestLog(name + " (VIP)");
         extra.textContent = `🎟️ 抽選番号: No.${ticketNo} ／ ファーストドリンク優先権獲得！`;
       } else {
-        // --- 通常チェックイン分岐 ---
         playSound('ok');
         confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
         overlay.className = 'status-ok';
@@ -413,24 +495,6 @@
     function closeResult() {
       document.getElementById('result-overlay').style.display = 'none';
       setTimeout(() => { isScanning = true; }, 500);
-    }
-
-    function setSample(val) {
-      document.getElementById('qr-text').value = val;
-      generateQR();
-    }
-
-    function generateQR() {
-      const text = document.getElementById('qr-text').value.trim();
-      if (!text) return;
-      const qrContainer = document.getElementById('qrcode');
-      qrContainer.innerHTML = "";
-      new QRCode(qrContainer, {
-        text: text,
-        width: 200,
-        height: 200
-      });
-      document.getElementById('qrcode-wrapper').style.display = 'block';
     }
 
     function switchTab(tab) {
